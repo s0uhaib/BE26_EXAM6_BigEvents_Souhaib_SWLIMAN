@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Event index{% endblock %}
+
+{% block body %}
+<h1>Events </h1>
+
+<div class="text-center mb-4">
+    <a href="{{ path('app_event_index') }}" class="btn btn-outline-primary {% if not selectedType %}active{% endif %}">All</a>
+    <a href="{{ path('app_event_index', {'type': 'music'}) }}" class="btn btn-outline-primary {% if selectedType == 'music' %}active{% endif %}">Music</a>
+    <a href="{{ path('app_event_index', {'type': 'sport'}) }}" class="btn btn-outline-primary {% if selectedType == 'sport' %}active{% endif %}">Sport</a>
+    <a href="{{ path('app_event_index', {'type': 'movie'}) }}" class="btn btn-outline-primary {% if selectedType == 'movie' %}active{% endif %}">Movie</a>
+    <a href="{{ path('app_event_index', {'type': 'theater'}) }}" class="btn btn-outline-primary {% if selectedType == 'theater' %}active{% endif %}">Theater</a>
+</div>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    
+    {% for event in events %}
+        <div class="col">
+            <div class="card h-100">
+                {% if event.image %}
+                    <img src="{{ event.image }}" class="card-img-top" alt="{{ event.name }}">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ event.name }}</h5>
+                    <p class="card-text">{{ event.descriiption }}</p>
+                    <p class="card-text"><strong>Date:</strong> {{ event.eventsDate ? event.eventsDate|date('d.m.Y H:i') : '' }}</p>
+                    <p class="card-text"><strong>Type:</strong> {{ event.type ? event.type.value : '' }}</p>
+                    <p class="card-text"><strong>Capacity:</strong> {{ event.capacity }}</p>
+                </div>
+                <div class="card-footer">
+                    <a href="{{ path('app_event_show', {'id': event.id}) }}" class="btn btn-primary">Details</a>
+                    <a href="{{ path('app_event_edit', {'id': event.id}) }}" class="btn btn-secondary">Edit</a>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <p>No events found.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

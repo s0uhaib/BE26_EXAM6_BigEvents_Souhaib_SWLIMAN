@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %} {% block title %}Edit Event{% endblock %} {%
+block body %}
+<h1>Edit Event</h1>
+
+{{
+    include("event/_form.html.twig", {
+        form_action: path("app_event_edit", { id: event.id }),
+        event: event,
+        form_title: "Edit Event",
+        button_label: "Update"
+    })
+}}
+
+{% endblock %}
